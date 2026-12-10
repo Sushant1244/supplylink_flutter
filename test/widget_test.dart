@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:supplylink_flutter/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Get Started opens the login page from the final onboarding step',
+      (tester) async {
+    await tester.pumpWidget(const SupplyLinkApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    final getStarted = find.text('Get Started Free');
+    await tester.ensureVisible(getStarted);
+    await tester.tap(getStarted);
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.textContaining('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('Create an Account opens the registration page', (tester) async {
+    await tester.pumpWidget(const SupplyLinkApp());
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    final getStarted = find.text('Get Started Free');
+    await tester.ensureVisible(getStarted);
+    await tester.tap(getStarted);
+    await tester.pumpAndSettle();
+
+    final createAccount = find.text('Create an Account');
+    await tester.ensureVisible(createAccount);
+    await tester.tap(createAccount);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Create SupplyLink Account'), findsOneWidget);
   });
 }
