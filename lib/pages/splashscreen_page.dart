@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'login_page.dart';
-import 'register_page.dart';
 import '../models/onboarding_model.dart';
 import '../widgets/brand_card_widget.dart';
 import '../widgets/information_card_widget.dart';
@@ -25,17 +24,8 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
         curve: Curves.easeInOut,
       );
     } else {
-      openRegister();
+      openLogin();
     }
-  }
-
-  void openRegister() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const RegisterPage(),
-      ),
-    );
   }
 
   void openLogin() {
@@ -212,43 +202,49 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                       spacing: 12,
                       runSpacing: 8,
                       children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.lock,
-                              size: 14,
-                              color: Color(0xFF00695C),
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              'SOC2 Type II',
-                              style: TextStyle(
-                                color: Color(0xFF4A4E5E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                        IntrinsicWidth(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.lock,
+                                size: 14,
+                                color: Color(0xFF00695C),
                               ),
-                            ),
-                          ],
+                              SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  'SOC2 Type II',
+                                  style: TextStyle(
+                                    color: Color(0xFF4A4E5E),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.check_circle,
-                              size: 14,
-                              color: Color(0xFF0645C0),
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              '99.98% Fulfillment Rate',
-                              style: TextStyle(
-                                color: Color(0xFF4A4E5E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                        IntrinsicWidth(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.check_circle,
+                                size: 14,
+                                color: Color(0xFF0645C0),
                               ),
-                            ),
-                          ],
+                              SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  '99.98% Fulfillment Rate',
+                                  style: TextStyle(
+                                    color: Color(0xFF4A4E5E),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

@@ -20,6 +20,40 @@ void main() {
     );
   });
 
+  testWidgets('Onboarding trust badges wrap within constrained width', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SupplyLinkApp());
+
+    final footer = tester.widget<Wrap>(
+      find
+          .ancestor(
+            of: find.text('99.98% Fulfillment Rate'),
+            matching: find.byType(Wrap),
+          )
+          .first,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 160,
+            child: footer,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getRect(find.text('99.98% Fulfillment Rate')).width,
+      lessThanOrEqualTo(160),
+    );
+  });
+
   testWidgets('Onboarding card avoids vertical overflow on narrow screens', (
     tester,
   ) async {
@@ -33,7 +67,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Get Started opens the registration page from onboarding', (
+  testWidgets('Get Started opens the login page from onboarding', (
     tester,
   ) async {
     await tester.pumpWidget(const SupplyLinkApp());
@@ -46,7 +80,7 @@ void main() {
     await tester.tap(getStarted);
     await tester.pumpAndSettle();
 
-    expect(find.text('Create SupplyLink Account'), findsOneWidget);
+    expect(find.text('Welcome back 👋'), findsOneWidget);
   });
 
   testWidgets('Create an Account opens the registration page from login', (
