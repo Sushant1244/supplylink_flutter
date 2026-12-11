@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supplylink_flutter/pages/splashscreen_page.dart';
 
-import 'pages/splashscreen_page.dart';
-
 class SupplyLinkApp extends StatelessWidget {
   const SupplyLinkApp({super.key});
 

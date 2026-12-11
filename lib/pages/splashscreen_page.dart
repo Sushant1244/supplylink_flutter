@@ -74,7 +74,9 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Column(
                   children: [
-                    Row(
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -104,7 +106,6 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                             ],
                           ),
                         ),
-                        const Spacer(),
                         TextButton(
                           onPressed: skipOnboarding,
                           child: const Text(
@@ -205,39 +206,49 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    const Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 12,
+                      runSpacing: 8,
                       children: [
-                        Icon(
-                          Icons.lock,
-                          size: 14,
-                          color: Color(0xFF00695C),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.lock,
+                              size: 14,
+                              color: Color(0xFF00695C),
+                            ),
+                            SizedBox(width: 6),
+                            Text(
+                              'SOC2 Type II',
+                              style: TextStyle(
+                                color: Color(0xFF4A4E5E),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(width: 6),
-                        Text(
-                          'SOC2 Type II',
-                          style: TextStyle(
-                            color: Color(0xFF4A4E5E),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Text('•', style: TextStyle(color: Color(0xFFC5C7D6))),
-                        SizedBox(width: 10),
-                        Icon(
-                          Icons.check_circle,
-                          size: 14,
-                          color: Color(0xFF0645C0),
-                        ),
-                        SizedBox(width: 6),
-                        Text(
-                          '99.98% Fulfillment Rate',
-                          style: TextStyle(
-                            color: Color(0xFF4A4E5E),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.check_circle,
+                              size: 14,
+                              color: Color(0xFF0645C0),
+                            ),
+                            SizedBox(width: 6),
+                            Text(
+                              '99.98% Fulfillment Rate',
+                              style: TextStyle(
+                                color: Color(0xFF4A4E5E),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

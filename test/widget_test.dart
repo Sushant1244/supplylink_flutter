@@ -4,6 +4,22 @@ import 'package:supplylink_flutter/app.dart';
 import 'package:supplylink_flutter/pages/login_page.dart';
 
 void main() {
+  testWidgets('Onboarding footer fits within narrow screen width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(537, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SupplyLinkApp());
+
+    expect(
+      tester.getRect(find.text('99.98% Fulfillment Rate')).right,
+      lessThanOrEqualTo(519),
+    );
+  });
+
   testWidgets('Get Started opens the registration page from onboarding', (
     tester,
   ) async {
