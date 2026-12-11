@@ -20,6 +20,19 @@ void main() {
     );
   });
 
+  testWidgets('Onboarding card avoids vertical overflow on narrow screens', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(393, 852);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const SupplyLinkApp());
+
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Get Started opens the registration page from onboarding', (
     tester,
   ) async {
