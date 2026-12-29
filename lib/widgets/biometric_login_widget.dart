@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../app_preferences.dart';
 
 class BiometricLogin extends StatefulWidget {
   final VoidCallback onAuthenticated;
@@ -14,6 +18,22 @@ class _BiometricLoginState extends State<BiometricLogin> {
   final LocalAuthentication auth = LocalAuthentication();
 
   bool isLoading = false;
+  bool isEnabled = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreference();
+  }
+
+  Future<void> _loadPreference() async {
+    final preferences = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      isEnabled =
+          preferences.getBool(AppPreferences.biometricSignInEnabled) ?? true;
+    });
+  }
 
   Future<void> authenticateUser() async {
     if (isLoading) return;
@@ -50,7 +70,24 @@ class _BiometricLoginState extends State<BiometricLogin> {
       if (authenticated && mounted) {
         widget.onAuthenticated();
       }
-    } catch (e) {
+    } on LocalAuthException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_authenticationError(e))));
+      }
+    } on PlatformException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              e.message?.isNotEmpty == true
+                  ? e.message!
+                  : 'Authentication failed. Please try again.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -67,8 +104,32 @@ class _BiometricLoginState extends State<BiometricLogin> {
     }
   }
 
+  String _authenticationError(LocalAuthException error) {
+    switch (error.code) {
+      case LocalAuthExceptionCode.userCanceled:
+      case LocalAuthExceptionCode.systemCanceled:
+        return 'Authentication canceled.';
+      case LocalAuthExceptionCode.noBiometricHardware:
+        return 'This device does not support biometric authentication.';
+      case LocalAuthExceptionCode.noBiometricsEnrolled:
+      case LocalAuthExceptionCode.noCredentialsSet:
+        return 'Set up Face ID or fingerprint in device settings, then try again.';
+      case LocalAuthExceptionCode.temporaryLockout:
+      case LocalAuthExceptionCode.biometricLockout:
+        return 'Biometric authentication is locked. Try again later or use your password.';
+      case LocalAuthExceptionCode.userRequestedFallback:
+        return 'Use your password to sign in.';
+      default:
+        return error.description?.isNotEmpty == true
+            ? error.description!
+            : 'Authentication failed. Please try again.';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (!isEnabled) return const SizedBox.shrink();
+
     return InkWell(
       onTap: authenticateUser,
       borderRadius: BorderRadius.circular(17),

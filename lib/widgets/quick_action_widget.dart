@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
 import '../models/dashboard_model.dart';
 
 class QuickActionWidget extends StatelessWidget {
@@ -32,11 +32,7 @@ class QuickActionWidget extends StatelessWidget {
               CircleAvatar(
                 radius: 19,
                 backgroundColor: const Color(0xFFEEF2FF),
-                child: Icon(
-                  icon,
-                  color: const Color(0xFF123B8C),
-                  size: 20,
-                ),
+                child: Icon(icon, color: const Color(0xFF123B8C), size: 20),
               ),
               const SizedBox(height: 7),
               Text(

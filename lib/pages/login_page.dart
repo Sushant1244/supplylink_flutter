@@ -12,47 +12,39 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController emailController =
-      TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final TextEditingController passwordController =
-      TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   String selectedAccount = 'Buyer / Retailer';
   bool passwordVisible = false;
   bool rememberMe = false;
 
   void showNotice(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void login() {
-    if (emailController.text.isEmpty ||
-        passwordController.text.isEmpty) {
+    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
       showNotice('Please enter your email and password');
       return;
     }
 
-    showNotice('Login form submitted');
+    openDashboard();
   }
 
   void openRegister() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const RegisterPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const RegisterPage()),
     );
   }
 
   void openDashboard() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const DashboardPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const DashboardPage()),
     );
   }
 
@@ -90,10 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                       color: const Color(0xFF082F91),
                       borderRadius: BorderRadius.circular(9),
                     ),
-                    child: const Icon(
-                      Icons.hub_outlined,
-                      color: Colors.white,
-                    ),
+                    child: const Icon(Icons.hub_outlined, color: Colors.white),
                   ),
                   const SizedBox(width: 8),
                   const Text(
@@ -216,10 +205,7 @@ class _LoginPageState extends State<LoginPage> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Text(
-                    'Auth V2.4',
-                    style: TextStyle(color: Color(0xFF4A4E5E)),
-                  ),
+                  Text('Auth V2.4', style: TextStyle(color: Color(0xFF4A4E5E))),
                 ],
               ),
               const SizedBox(height: 8),
@@ -233,9 +219,7 @@ class _LoginPageState extends State<LoginPage> {
                   prefixIcon: const Icon(Icons.lock_outline),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      passwordVisible
-                          ? Icons.visibility
-                          : Icons.visibility_off,
+                      passwordVisible ? Icons.visibility : Icons.visibility_off,
                     ),
                     onPressed: () {
                       setState(() {
@@ -256,12 +240,12 @@ class _LoginPageState extends State<LoginPage> {
                     height: 32,
                     width: 32,
                     child: Checkbox(
-                    value: rememberMe,
-                    onChanged: (value) {
-                      setState(() {
-                        rememberMe = value ?? false;
-                      });
-                    },
+                      value: rememberMe,
+                      onChanged: (value) {
+                        setState(() {
+                          rememberMe = value ?? false;
+                        });
+                      },
                     ),
                   ),
                   const SizedBox(width: 5),
@@ -271,7 +255,8 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const Spacer(),
                   TextButton(
-                    onPressed: () => showNotice('Password reset is not set up yet.'),
+                    onPressed: () =>
+                        showNotice('Password reset is not set up yet.'),
                     child: const Text(
                       'Forgot Password?',
                       style: TextStyle(
@@ -309,9 +294,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               const SizedBox(height: 12),
-              BiometricLogin(
-                onAuthenticated: openDashboard,
-              ),
+              BiometricLogin(onAuthenticated: openDashboard),
               const SizedBox(height: 15),
               const Row(
                 children: [
@@ -337,7 +320,8 @@ class _LoginPageState extends State<LoginPage> {
                     child: _alternateLoginButton(
                       icon: Icons.g_mobiledata,
                       label: 'Google',
-                      onPressed: () => showNotice('Google sign-in is not set up yet.'),
+                      onPressed: () =>
+                          showNotice('Google sign-in is not set up yet.'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -345,7 +329,8 @@ class _LoginPageState extends State<LoginPage> {
                     child: _alternateLoginButton(
                       icon: Icons.sms_outlined,
                       label: 'SMS OTP',
-                      onPressed: () => showNotice('SMS sign-in is not set up yet.'),
+                      onPressed: () =>
+                          showNotice('SMS sign-in is not set up yet.'),
                     ),
                   ),
                 ],
@@ -399,8 +384,9 @@ class _LoginPageState extends State<LoginPage> {
         onPressed: () => setState(() => selectedAccount = label),
         style: TextButton.styleFrom(
           backgroundColor: selected ? Colors.white : Colors.transparent,
-          foregroundColor:
-              selected ? const Color(0xFF082F91) : const Color(0xFF4A4E5E),
+          foregroundColor: selected
+              ? const Color(0xFF082F91)
+              : const Color(0xFF4A4E5E),
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(11),

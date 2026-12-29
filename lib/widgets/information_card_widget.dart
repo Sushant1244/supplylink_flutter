@@ -60,24 +60,25 @@ class InformationCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
 
           Text(
             data.title,
             style: const TextStyle(
-              fontSize: 21,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
               color: Color(0xFF182033),
+              height: 1.2,
             ),
           ),
 
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
 
           Text(
             data.description,
             style: const TextStyle(
-              fontSize: 14,
-              height: 1.5,
+              fontSize: 13,
+              height: 1.35,
               color: Color(0xFF4A4E5E),
             ),
           ),
@@ -85,7 +86,7 @@ class InformationCard extends StatelessWidget {
           const Spacer(),
 
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: const Color(0xFFF1F2FF),
               borderRadius: BorderRadius.circular(11),
@@ -101,21 +102,32 @@ class InformationCard extends StatelessWidget {
                 const SizedBox(width: 8),
 
                 Expanded(
-                  child: Text(
-                    data.metric,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Color(0xFF4A4E5E),
-                    ),
-                  ),
-                ),
-
-                Text(
-                  data.value,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Color(0xFF00695C),
-                    fontWeight: FontWeight.bold,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        data.metric,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF4A4E5E),
+                          height: 1.2,
+                        ),
+                      ),
+                      Text(
+                        data.value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF00695C),
+                          fontWeight: FontWeight.bold,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
